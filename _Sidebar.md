@@ -2,6 +2,7 @@
 
 - [[Home]]
 - [[Installation]]
+- [Web flasher](https://steitec.github.io/t-boot/)
 - [[Usage]]
 - [[Installing firmware|Installing-Firmware]]
 - [[Online catalog|Online-Catalog]]

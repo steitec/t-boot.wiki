@@ -8,6 +8,15 @@
 
 PlatformIO fetches the libraries (LVGL 9.2, TFT_eSPI, ArduinoJson 7) itself.
 
+## Web flasher (easiest)
+
+Open **[steitec.github.io/t-boot](https://steitec.github.io/t-boot/)** in Chrome or Edge on a desktop computer,
+connect the T-Deck by USB and click **Install T-Boot** (first install) or **Update T-Boot** (keeps everything).
+The browser asks for the serial port; pick the T-Deck (often "USB JTAG/serial debug unit"). Switch the T-Deck off
+and on when it is done.
+
+If the T-Deck is not found, hold the trackball pressed while plugging in USB to enter download mode.
+
 ## Install a release (no build needed)
 
 Download the images from the [latest release](https://github.com/steitec/t-boot/releases/latest) and flash them

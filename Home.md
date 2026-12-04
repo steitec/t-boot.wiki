@@ -18,7 +18,8 @@ firmwares such as Meshtastic run in it, and their data is kept separately per sl
 
 ## Pages
 
-- [[Installation]] – build and flash T-Boot
+- **[Web flasher](https://steitec.github.io/t-boot/)** – install T-Boot from the browser
+- [[Installation]] – web flasher, release images, building and flashing
 - [[Usage]] – dashboard, catalog, SD card, slots, settings
 - [[Installing firmware|Installing-Firmware]] – from the catalog, from SD, over USB
 - [[Online catalog|Online-Catalog]] – included firmwares, adding your own

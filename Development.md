@@ -43,6 +43,9 @@ git push origin v0.2.0
 `scripts/make_release.sh v0.2.0` then builds the tag in a temporary worktree and writes the release images
 (`-full.bin`, `-update.bin`, `SHA256SUMS`) to `release-v0.2.0/` for `gh release create`.
 
+After the release, `scripts/publish_web_flasher.sh v0.2.0` puts the web flasher (`web/index.html` plus ESP Web Tools
+manifests and the release images) on the `gh-pages` branch, served at https://steitec.github.io/t-boot/.
+
 ## TBootApi
 
 `lib/TBootApi/src/TBootApi.h` is a header-only helper for firmwares that want to work with T-Boot:
