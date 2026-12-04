@@ -1,2 +1,29 @@
-Welcome to the t-boot wiki!
-x
+# T-Boot
+
+T-Boot is a launcher for the **LilyGO T-Deck** and **T-Deck Plus**. It keeps two firmwares in flash at the same time,
+starts them at the push of a button and installs new ones from an online catalog or the SD card. Unmodified
+firmwares such as Meshtastic run in it, and their data is kept separately per slot.
+
+![Dashboard](images/dashboard.png)
+
+## Features
+
+- **Two firmware slots** of 5 MB each, started with a tap or a trackball click.
+- **Online catalog** with Meshtastic, MeshCore, RNode, Bruce and more; downloads are verified by sha256.
+- **Install from the SD card** (app images and merged images).
+- **Auto-boot:** after power-on the last used firmware starts; any key cancels.
+- **Data per slot:** the `spiffs` partition (e.g. Meshtastic settings) is backed up to SD and restored when
+  switching slots.
+- **Own bootloader:** power-on always leads to T-Boot; restarts of a firmware stay in that firmware.
+
+## Pages
+
+- [[Installation]] – build and flash T-Boot
+- [[Usage]] – dashboard, catalog, SD card, slots, settings
+- [[Installing firmware|Installing-Firmware]] – from the catalog, from SD, over USB
+- [[Online catalog|Online-Catalog]] – included firmwares, adding your own
+- [[Meshtastic and data|Meshtastic-and-Data]] – Meshtastic in T-Boot, data backups
+- [[Boot process|Boot-Process]] – bootloader, auto-boot, returning to T-Boot
+- [[Partitions and storage|Partitions-and-Storage]]
+- [[Development]] – project layout, TBootApi, screenshots, tests
+- [[Troubleshooting]]
