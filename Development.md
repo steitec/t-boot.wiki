@@ -40,6 +40,9 @@ git tag -a v0.2.0 -m "T-Boot 0.2.0"
 git push origin v0.2.0
 ```
 
+`scripts/make_release.sh v0.2.0` then builds the tag in a temporary worktree and writes the release images
+(`-full.bin`, `-update.bin`, `SHA256SUMS`) to `release-v0.2.0/` for `gh release create`.
+
 ## TBootApi
 
 `lib/TBootApi/src/TBootApi.h` is a header-only helper for firmwares that want to work with T-Boot:

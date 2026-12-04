@@ -8,6 +8,25 @@
 
 PlatformIO fetches the libraries (LVGL 9.2, TFT_eSPI, ArduinoJson 7) itself.
 
+## Install a release (no build needed)
+
+Download the images from the [latest release](https://github.com/steitec/t-boot/releases/latest) and flash them
+with [esptool](https://docs.espressif.com/projects/esptool/) or a browser-based flasher such as
+[esptool-js](https://espressif.github.io/esptool-js/):
+
+| File | Use | Flash to |
+|---|---|---|
+| `t-boot-<version>-full.bin` | first install: bootloader, partition table, otadata, T-Boot | `0x0` |
+| `t-boot-<version>-update.bin` | update of an installed T-Boot | `0x20000` |
+
+```bash
+esptool.py --chip esp32s3 write_flash 0x0 t-boot-<version>-full.bin
+esptool.py --chip esp32s3 write_flash 0x20000 t-boot-<version>-update.bin
+```
+
+The full image erases the NVS (WiFi credentials, T-Boot settings) but leaves installed slots alone. The update image
+keeps everything; it only fits while the partition table stays the same.
+
 ## Build and flash
 
 ```bash
