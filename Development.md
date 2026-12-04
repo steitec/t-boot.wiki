@@ -17,6 +17,29 @@ include/        config.h (pins, URLs, tunables), lv_conf.h
 scripts/        flash adjustments, catalog_add.py, screenshot.py
 ```
 
+## Versioning
+
+[Semantic versioning](https://semver.org/) with git tags `vMAJOR.MINOR.PATCH`; changes are listed in
+[CHANGELOG.md](https://github.com/steitec/t-boot/blob/main/CHANGELOG.md). `scripts/tboot_version.py` takes the
+version from `git describe` at build time and writes it to a generated header:
+
+| Build from | Version |
+|---|---|
+| tagged commit `v0.1.0` | `0.1.0` |
+| 3 commits later | `0.1.0-3-gabc1234` |
+| with uncommitted changes | `…-dirty` |
+| no git / no tag | `0.0.0-dev` |
+
+T-Boot shows the version on the boot screen, under Settings → About and in the serial log.
+
+Making a release:
+
+```bash
+# update CHANGELOG.md, commit, then
+git tag -a v0.2.0 -m "T-Boot 0.2.0"
+git push origin v0.2.0
+```
+
 ## TBootApi
 
 `lib/TBootApi/src/TBootApi.h` is a header-only helper for firmwares that want to work with T-Boot:
@@ -43,6 +66,7 @@ T-Boot reads commands from the USB serial port (`src/ui/DebugConsole.h`):
 | `dialog` | opens a sample dialog |
 | `refresh` | reloads the online catalog |
 | `theme` | toggles dark/light for this session |
+| `splash` | shows the boot screen (back with `show 0`) |
 
 `scripts/screenshot.py` turns this into a PNG (needs pyserial, e.g. PlatformIO's Python):
 

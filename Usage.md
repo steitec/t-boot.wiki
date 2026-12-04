@@ -18,6 +18,13 @@ The status bar at the top always shows the time (via NTP once WiFi is connected)
 - **Long press** opens the slot menu: *Start*, *Update*, *Delete*, *Info*.
 - At the bottom: **Catalog**, **SD**, **Slots** and the **settings** (gear).
 
+## Boot screen
+
+![Boot screen](images/splash.png)
+
+Shown right after power-on, with the T-Boot version at the bottom. Hold a key now to stay in the launcher. If a slot
+has to be backed up (see [[Meshtastic and data|Meshtastic-and-Data]]), the hint changes to "Saving data of slot N...".
+
 ## Auto-boot
 
 ![Auto-boot](images/autoboot.png)
