@@ -4,7 +4,7 @@ T-Boot is a launcher for the **LilyGO T-Deck** and **T-Deck Plus**. It keeps two
 starts them at the push of a button and installs new ones from an online catalog or the SD card. Unmodified
 firmwares such as Meshtastic run in it, and their data is kept separately per slot.
 
-![Dashboard](images/dashboard.png)
+<img src="images/dashboard.png" alt="Dashboard" width="320">
 
 ## Features
 

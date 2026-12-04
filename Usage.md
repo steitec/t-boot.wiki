@@ -10,7 +10,7 @@ The status bar at the top always shows the time (via NTP once WiFi is connected)
 
 ## Dashboard
 
-![Dashboard](images/dashboard.png)
+<img src="images/dashboard.png" alt="Dashboard" width="320">
 
 - The two tiles are the firmware slots, each with its own colour (slot 1 blue, slot 2 violet). They show name and
   version; for firmwares from the catalog, the catalog's name and version.
@@ -20,14 +20,14 @@ The status bar at the top always shows the time (via NTP once WiFi is connected)
 
 ## Boot screen
 
-![Boot screen](images/splash.png)
+<img src="images/splash.png" alt="Boot screen" width="320">
 
 Shown right after power-on, with the T-Boot version at the bottom. Hold a key now to stay in the launcher. If a slot
 has to be backed up (see [[Meshtastic and data|Meshtastic-and-Data]]), the hint changes to "Saving data of slot N...".
 
 ## Auto-boot
 
-![Auto-boot](images/autoboot.png)
+<img src="images/autoboot.png" alt="Auto-boot" width="320">
 
 After power-on T-Boot counts down and then starts the last used firmware. A key, a touch or *Stay in T-Boot*
 cancels. Holding a key while powering on goes straight to the dashboard. Auto-boot and the delay (3–20 s) can be
@@ -35,13 +35,13 @@ changed in the settings.
 
 ## Catalog
 
-![Catalog](images/catalog.png)
+<img src="images/catalog.png" alt="Catalog" width="320">
 
 The online catalog lists the available firmwares with version, size and category. At the top there is a search
 field, a category filter and the refresh button, followed by the status (e.g. "9 firmwares" or an error message).
 The catalog is cached, so it is also visible without WiFi.
 
-![Details](images/details.png)
+<img src="images/details.png" alt="Details" width="320">
 
 The detail page shows description and changelog. The **Slot 1** / **Slot 2** buttons install the firmware into that
 slot; if the same firmware is already in a slot, its button shows an update icon. See
@@ -49,13 +49,13 @@ slot; if the same firmware is already in a slot, its button shows an update icon
 
 ## SD card
 
-![SD card](images/sdcard.png)
+<img src="images/sdcard.png" alt="SD card" width="320">
 
 A file browser for the SD card that shows only folders and `.bin` files. Pick a file, then the target slot.
 
 ## Slots
 
-![Slots](images/slots.png)
+<img src="images/slots.png" alt="Slots" width="320">
 
 Overview of both slots with used flash, size of the private data and actions:
 
@@ -66,13 +66,13 @@ Overview of both slots with used flash, size of the private data and actions:
 
 The top right shows how much of the `storage` partition is used.
 
-![Dialog](images/dialog.png)
+<img src="images/dialog.png" alt="Dialog" width="320">
 
 T-Boot asks before deleting anything.
 
 ## Settings
 
-![Settings](images/settings.png)
+<img src="images/settings.png" alt="Settings" width="320">
 
 - **WiFi:** scan and connect (password via the keyboard), forget the network.
 - **Boot:** auto-boot on/off, delay.
@@ -81,4 +81,4 @@ T-Boot asks before deleting anything.
   partition and its backups on the SD card).
 - **About:** version, memory, *Reboot*.
 
-![Light theme](images/light.png)
+<img src="images/light.png" alt="Light theme" width="320">
