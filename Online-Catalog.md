@@ -6,21 +6,33 @@ T-Boot loads `catalog.json` from
 
 ## Included firmwares
 
-| Firmware | Category | Notes |
-|---|---|---|
-| Meshtastic (MUI) | Meshtastic | graphical UI; tested on the T-Deck Plus |
-| Meshtastic (text UI) | Meshtastic | classic text screens |
-| MeshCore Companion (BLE) | MeshCore | radio for the MeshCore app over Bluetooth |
-| MeshCore Companion (USB) | MeshCore | radio for the MeshCore app over USB |
-| MeshCore Repeater | MeshCore | turns the T-Deck into a repeater |
-| Saitama | MeshCore | standalone MeshCore messenger, built for the T-Deck Plus |
-| CAIRN | MeshCore | MeshCore with touch UI, built for the T-Deck Plus; binaries only |
-| RNode | Reticulum | Reticulum radio modem; its web console does not fit the 1 MB partition and is missing |
-| Bruce | Tools | multi-tool for WiFi, BLE, IR, RF; tested on the T-Deck Plus |
+This list is generated from `catalog.json` by a GitHub Action (`.github/workflows/wiki-catalog.yml`);
+edits between the markers are overwritten.
+
+<!-- CATALOG:BEGIN -->
+| Firmware | Version | Size | Category | Description |
+|---|---|---|---|---|
+| [CAIRN](https://github.com/cvhviz/CAIRN) | 140 | 4.2 MB | MeshCore | MeshCore companion with touch UI, works with the MeshCore apps. Built for the T-Deck Plus. |
+| [MCLite](https://github.com/laserir/MCLite) | 0.4.6 | 2.6 MB | MeshCore | Lightweight MeshCore messenger, set up with one config.json on the SD card. Built for the T-Deck Plus. |
+| [MeshCore Companion (BLE)](https://github.com/meshcore-dev/MeshCore) | 1.19.0 | 1.2 MB | MeshCore | MeshCore radio for the MeshCore phone app over Bluetooth. |
+| [MeshCore Companion (USB)](https://github.com/meshcore-dev/MeshCore) | 1.19.0 | 643 KB | MeshCore | MeshCore radio for the MeshCore app over USB serial. |
+| [MeshCore Repeater](https://github.com/meshcore-dev/MeshCore) | 1.19.0 | 1.1 MB | MeshCore | Turns the T-Deck into a MeshCore repeater. |
+| [MeshCoreTerm](https://github.com/dabeani/meshcoreterm) | 0.9.16 | 3.2 MB | MeshCore | Retro terminal-style MeshCore messenger with offline maps and a WebUI. Built for the T-Deck Plus. |
+| [Saitama](https://github.com/868meshbot/Saitama) | 1.6.6 | 2.6 MB | MeshCore | Standalone MeshCore messenger with keyboard UI. Built for the T-Deck Plus. |
+| [SigurdOS](https://github.com/hermes-gadget/SigurdOS-tdeck) | 1.0.0 | 2.7 MB | MeshCore | Standalone MeshCore messenger with a touch launcher UI (beta). |
+| [Wadamesh](https://github.com/ALLFATHER-BV/wadamesh) | beta_109 | 3.7 MB | MeshCore | MeshCore messenger with touch UI, maps from SD card or WiFi, and Lua apps. |
+| [Meshtastic (MUI)](https://github.com/meshtastic/firmware) | 2.8.3 | 3.9 MB | Meshtastic | Off-grid LoRa mesh messenger with touch UI. |
+| [Meshtastic (text UI)](https://github.com/meshtastic/firmware) | 2.8.3 | 2.3 MB | Meshtastic | Off-grid LoRa mesh messenger, classic text screens. |
+| [RNode](https://github.com/markqvist/RNode_Firmware) | 1.86 | 1.3 MB | Reticulum | Reticulum LoRa modem (RNode) with status display. |
+| [Bruce](https://github.com/pr3y/Bruce) | 1.17 | 4.4 MB | Tools | Multi-tool for WiFi, BLE, IR, RF and more. |
+| [t-64 (C64 Emulator)](https://github.com/steitec/t-64) | 0.2.1 | 881 KB | Tools | Commodore 64 emulator: keyboard, trackball joystick, .d64 games and .crt cartridges from /c64/ on the SD card, sound. |
+| [t-SSH (SSH Terminal)](https://github.com/steitec/t-ssh) | 0.1.1 | 1.4 MB | Tools | SSH client like JuiceSSH: saved connections with favorites, special key bar, xterm-256color, six font sizes. |
+<!-- CATALOG:END -->
 
 The images are unmodified builds of their projects and keep their licenses. Where a project publishes a ready
 `.bin` for the T-Deck, the catalog links it directly; images that only ship inside ZIP archives (Meshtastic, RNode)
-are hosted as release assets of the catalog repository, with a link to their source code.
+are hosted as release assets of the catalog repository, with a link to their source code. RNode's web console does
+not fit the 1 MB partition and is missing.
 
 Not in the catalog because they do not fit: Tactility (needs its own FAT partitions), ESP32 Marauder (no T-Deck
 build), bmorcelli's Launcher (a launcher itself).
