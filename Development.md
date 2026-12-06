@@ -87,7 +87,7 @@ The key commands drive the UI over USB, e.g. the install flow of catalog entry 1
 
 ```bash
 PY=~/.platformio/penv/bin/python
-$PY scripts/screenshot.py details.png --show 2 14 --cmd next   # detail page, focus on "Slot 2"
+$PY scripts/screenshot.py details.png --cmd "show 2 14" --cmd next  # detail page, focus on "Slot 2"
 $PY scripts/screenshot.py confirm.png --cmd enter --wait 1     # press it: overwrite dialog
 ```
 
