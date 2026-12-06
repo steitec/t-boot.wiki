@@ -57,6 +57,8 @@ A file browser for the SD card. It shows all folders and files, files with their
 
 Click a file, or long-press any file or folder, to open its menu:
 
+<img src="images/sdmenu.png" alt="SD card menu" width="320">
+
 - **Install** (`.bin` files only) – pick the target slot, see [[Installing firmware|Installing-Firmware]]
 - **Move** – remembers the entry. Open the target folder and choose **Paste … here** at the top, or **Cancel move**.
   Moving is a rename on the card, so even large folders move at once. T-Boot refuses to move a folder into itself
