@@ -73,12 +73,26 @@ T-Boot reads commands from the USB serial port (`src/ui/DebugConsole.h`):
 | `refresh` | reloads the online catalog |
 | `theme` | toggles dark/light for this session |
 | `splash` | shows the boot screen (back with `show 0`) |
+| `next [n]` / `prev [n]` | moves the focus n steps, like rolling the trackball |
+| `enter` | clicks the focused element, like the trackball click |
+| `esc` | Esc key (back) |
 
 `scripts/screenshot.py` turns this into a PNG (needs pyserial, e.g. PlatformIO's Python):
 
 ```bash
 ~/.platformio/penv/bin/python scripts/screenshot.py catalog.png --show 1 --scale 2
 ```
+
+The key commands drive the UI over USB, e.g. the install flow of catalog entry 14 into slot 2:
+
+```bash
+PY=~/.platformio/penv/bin/python
+$PY scripts/screenshot.py details.png --show 2 14 --cmd next   # detail page, focus on "Slot 2"
+$PY scripts/screenshot.py confirm.png --cmd enter --wait 1     # press it: overwrite dialog
+```
+
+Each key also counts as user activity, so it cancels the auto-boot countdown: sending a few `next` right after a
+reset keeps T-Boot in the launcher. The key commands need T-Boot 0.1.4 or newer.
 
 The screenshots in this wiki were made that way.
 
