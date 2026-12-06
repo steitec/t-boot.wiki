@@ -11,5 +11,6 @@
 - [[Partitions and storage|Partitions-and-Storage]]
 - [[Development]]
 - [[Troubleshooting]]
+- [[Changelog]]
 
 [Repository](https://github.com/steitec/t-boot) · [Catalog](https://github.com/steitec/t-boot-catalog)

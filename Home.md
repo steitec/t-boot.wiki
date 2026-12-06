@@ -28,3 +28,4 @@ firmwares such as Meshtastic run in it, and their data is kept separately per sl
 - [[Partitions and storage|Partitions-and-Storage]]
 - [[Development]] – project layout, TBootApi, screenshots, tests
 - [[Troubleshooting]]
+- [[Changelog]] – all versions and their changes
