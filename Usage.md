@@ -22,8 +22,9 @@ The status bar at the top always shows the time (via NTP once WiFi is connected)
 
 <img src="images/splash.png" alt="Boot screen" width="320">
 
-Shown right after power-on, with the T-Boot version at the bottom. Hold a key now to stay in the launcher. If a slot
-has to be backed up (see [[Meshtastic and data|Meshtastic-and-Data]]), the hint changes to "Saving data of slot N...".
+Shown right after power-on, with the T-Boot version at the bottom. Hold a key now to stay in the launcher; the hint
+then changes to "Key detected - staying in launcher". If a slot has to be backed up (see
+[[Meshtastic and data|Meshtastic-and-Data]]), the hint changes to "Saving data of slot N...".
 
 ## Auto-boot
 
@@ -51,7 +52,20 @@ slot; if the same firmware is already in a slot, its button shows an update icon
 
 <img src="images/sdcard.png" alt="SD card" width="320">
 
-A file browser for the SD card that shows only folders and `.bin` files. Pick a file, then the target slot.
+A file browser for the SD card. It shows all folders and files, files with their size. Click a folder to open it;
+`..` goes up. A folder holding more than 200 entries shows the first 200 and "... and N more".
+
+Click a file, or long-press any file or folder, to open its menu:
+
+- **Install** (`.bin` files only) – pick the target slot, see [[Installing firmware|Installing-Firmware]]
+- **Move** – remembers the entry. Open the target folder and choose **Paste … here** at the top, or **Cancel move**.
+  Moving is a rename on the card, so even large folders move at once. T-Boot refuses to move a folder into itself
+  or onto an existing name.
+- **Delete** – asks first ("Delete /maps/old and everything in it?", *Cancel* is preselected). Folders are deleted
+  with everything in them; a counter shows the progress. Large map folders can take several minutes.
+
+The `/tboot` folder holds the slot backups (see [[Meshtastic and data|Meshtastic-and-Data]]) and is protected: a
+long press there only shows "Protected", and nothing can be moved into it.
 
 ## Slots
 

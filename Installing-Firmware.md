@@ -18,7 +18,7 @@ the matching catalog page; install into the same slot from there.
 ## From the SD card
 
 1. Copy the `.bin` file to the SD card (any folder).
-2. Open **SD**, pick the file, pick the slot.
+2. Open **SD**, click the file, choose **Install**, pick the slot.
 
 ## Over USB with esptool (no card reader)
 

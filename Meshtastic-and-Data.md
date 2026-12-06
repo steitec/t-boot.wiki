@@ -24,6 +24,8 @@ it always belongs to the slot that ran last. T-Boot keeps the data separate per 
   last used slot always starts.
 - T-Boot keeps this state in `/system/spiffs_vault` (partition `storage`), not in NVS. Data whose slot cannot be
   determined is saved as `orphan.bin` on the SD card.
+- The SD card browser protects `/tboot`: the backups cannot be moved or deleted from T-Boot. A PC or another
+  firmware can still change them.
 - *Data* also deletes the slot's backup; *Format storage* erases `spiffs` and all backups.
 
 ## Limitations
