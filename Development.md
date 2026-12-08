@@ -11,6 +11,8 @@ src/installer/  FirmwareInstaller (SD/HTTP(S) -> esp_ota_* into a slot)
 src/hardware/   Display (ST7789 + LVGL), Input (GT911 touch, keyboard, trackball), Power
 lib/TBootApi/   header for firmwares that cooperate with T-Boot
 lib/SpiffsVaultPlan/  decision logic of the spiffs backups (pure C++, host tests)
+lib/SdPathRules/      path rules of the SD card browser (pure C++, host tests)
+lib/BatteryGauge/     battery percentage: discharge curve, smoothing, charge detection (pure C++, host tests)
 bootloader/     own bootloader (ESP-IDF 4.4.7) + ready image in prebuilt/
 examples/slot-test/  small test firmware for the slots (uses TBootApi)
 include/        config.h (pins, URLs, tunables), lv_conf.h
@@ -98,7 +100,7 @@ The screenshots in this wiki were made that way.
 
 ## Tests
 
-The decision logic of the spiffs backups has host tests:
+The pure logic in `lib/` (spiffs backups, SD path rules, battery gauge) has host tests:
 
 ```bash
 pio test -e native
@@ -109,3 +111,5 @@ pio test -e native
 - TFT_eSPI on the ESP32-S3 with Arduino core 2.0.x needs `-D USE_FSPI_PORT`; otherwise the device crashes when
   the display starts (black screen, boot loop).
 - The UI is in English because the built-in LVGL fonts have no umlauts.
+- Battery: the voltage divider factor is `BAT_DIVIDER` in `include/config.h`, the discharge curve is in
+  `lib/BatteryGauge/src/BatteryGauge.cpp`.

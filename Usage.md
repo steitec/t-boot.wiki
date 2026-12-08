@@ -8,6 +8,11 @@ T-Boot works with touch, keyboard and trackball:
 
 The status bar at the top always shows the time (via NTP once WiFi is connected), WiFi status and battery level.
 
+The T-Deck has no fuel gauge, so the battery level is estimated from the voltage along a LiPo discharge curve and
+smoothed over about 12 seconds; it goes down freely but only goes up by 3 points or more. While charging the status
+bar shows only the charge symbol, because the charger raises the voltage. Charging is detected when a computer is
+attached by USB, or with a plain USB charger once the battery is above full voltage.
+
 ## Dashboard
 
 <img src="images/dashboard.png" alt="Dashboard" width="320">
