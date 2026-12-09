@@ -97,7 +97,11 @@ T-Boot asks before deleting anything.
 
 - **WiFi:** scan and connect (password via the keyboard), forget the network.
 - **Boot:** auto-boot on/off, delay.
-- **Display:** dark or light theme.
+- **Display:** dark or light theme; **Keyboard light** Off / Low / Medium / High (only with the [T-Keyboard firmware](https://github.com/steitec/t-keyboard)).
+- **Power:** **Sleep after** Off / 1 / 5 / 10 min (only with the T-Keyboard firmware): without input for that
+  long the display and the keyboard light go off; the next key, trackball movement, click or touch wakes the T-Deck
+  and does nothing else. t-64 and t-SSH use the same two settings. ALT+B still switches the keyboard light until the
+  next wake.
 - **Storage:** usage of `storage`, *Format storage* (deletes all slot data, the catalog cache, the `spiffs`
   partition and its backups on the SD card).
 - **About:** version, memory, *Reboot*.
