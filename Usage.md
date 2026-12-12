@@ -103,13 +103,14 @@ T-Boot asks before deleting anything.
 - **Power:** **Sleep after** Off / 1 / 5 / 10 min (only with the T-Keyboard firmware), see [Sleep](#sleep).
 - **Storage:** usage of `storage`, *Format storage* (deletes all slot data, the catalog cache, the `spiffs`
   partition and its backups on the SD card).
-- **About:** version, memory, battery voltage, *Reboot*.
+- **About:** version, memory, battery voltage, **Check for updates**, *Check now*, *Reboot*; see
+  [T-Boot updates](#t-boot-updates).
 
 <img src="images/light.png" alt="Light theme" width="320">
 
 ### WiFi and battery
 
-T-Boot uses WiFi only for the catalog, for downloads and to set the clock. With **WiFi on** switched off (default: on)
+T-Boot uses WiFi only for the catalog, downloads, its own updates and to set the clock. With **WiFi on** switched off (default: on)
 the radio stays off, which saves battery. The stored network is kept, and T-Boot reconnects when WiFi is switched on
 again.
 
@@ -117,6 +118,32 @@ again.
   connects and refreshes the list. To install, press the slot button again once WiFi is connected.
 - Without a WiFi connection since power-on the status bar shows `--:--` instead of the time.
 - The switch applies to T-Boot only. Installed firmwares control WiFi themselves.
+
+### T-Boot updates
+
+When WiFi is connected, T-Boot looks for a new version of itself once per start. If there is one, a button appears
+below the tiles (with auto-boot, the countdown screen mentions it too):
+
+<img src="images/update-hint.png" alt="Update available" width="320">
+
+It shows what is new. *Update* installs it, *Later* hides the button until the next start.
+
+<img src="images/update-dialog.png" alt="Update dialog" width="320">
+
+<img src="images/update-progress.png" alt="Update in progress" width="320">
+
+The download takes about 20 seconds, then T-Boot restarts and reports the result. Installed firmwares, their data and
+the settings are not changed.
+
+<img src="images/update-done.png" alt="Update finished" width="320">
+
+- The new version is written next to the running one. If the download fails, T-Boot stays on the old version.
+- If the new version does not start three times in a row, T-Boot goes back to the old one and reports "Update failed".
+  That version is then offered only through *Check now*.
+- Only signed updates are installed. T-Boot sends no data about the device.
+- **Check for updates** (Settings → About, default: on) turns the automatic search off; *Check now* always works.
+
+<img src="images/update-settings.png" alt="Update settings" width="320">
 
 ### Sleep
 
