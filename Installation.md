@@ -12,6 +12,7 @@ PlatformIO fetches the libraries (LVGL 9.2, TFT_eSPI, ArduinoJson 7) itself.
 
 Open **[steitec.github.io/t-boot](https://steitec.github.io/t-boot/)** in Chrome or Edge on a desktop computer,
 connect the T-Deck by USB and click **Install T-Boot** (first install) or **Update T-Boot** (keeps everything).
+**At "Erase device" leave the box unticked**; ticking it deletes all firmwares and data.
 The browser asks for the serial port; pick the T-Deck (often "USB JTAG/serial debug unit"). Switch the T-Deck off
 and on when it is done.
 
@@ -26,15 +27,19 @@ with [esptool](https://docs.espressif.com/projects/esptool/) or a browser-based 
 | File | Use | Flash to |
 |---|---|---|
 | `t-boot-<version>-full.bin` | first install: bootloader, partition table, otadata, T-Boot | `0x0` |
-| `t-boot-<version>-update.bin` | update of an installed T-Boot | `0x20000` |
+| `t-boot-<version>-bootloader.bin` | update of an installed T-Boot | `0x0` |
+| `t-boot-<version>-partitions.bin` | update | `0x8000` |
+| `t-boot-<version>-bootstate.bin` | update | `0x12000` |
+| `t-boot-<version>-update.bin` | update | `0x20000` |
 
 ```bash
 esptool.py --chip esp32s3 write_flash 0x0 t-boot-<version>-full.bin
-esptool.py --chip esp32s3 write_flash 0x20000 t-boot-<version>-update.bin
+esptool.py --chip esp32s3 write_flash 0x0 t-boot-<version>-bootloader.bin 0x8000 t-boot-<version>-partitions.bin \
+    0x12000 t-boot-<version>-bootstate.bin 0x20000 t-boot-<version>-update.bin
 ```
 
-The full image erases the NVS (WiFi credentials, T-Boot settings) but leaves installed slots alone. The update image
-keeps everything; it only fits while the partition table stays the same.
+The full image erases the NVS (WiFi credentials, T-Boot settings) but leaves installed slots alone. The update keeps
+everything; always write all four files.
 
 ## Build and flash
 
@@ -52,16 +57,24 @@ pio device monitor      # serial log (115200 baud)
 - Instead of the Arduino bootloader, the T-Boot bootloader (`bootloader/prebuilt/`) is written to `0x0`
   (see [[Boot process|Boot-Process]]).
 - Instead of `boot_app0.bin`, a blank otadata is written to `0xF000` so that the bootloader starts T-Boot.
+- A blank sector at `0x12000` makes it start the T-Boot just flashed, even if the other place was active.
 
 ## First start
 
-The boot screen shows the installed version (e.g. `v0.2.0`).
+The boot screen shows the installed version (e.g. `v0.3.0`).
 
 On its first start T-Boot formats the `storage` partition and creates its folders. Then the dashboard appears with
 two empty slots. Connect to a WiFi network under **Settings → WiFi** to use the online catalog.
 
 ## Updating T-Boot
 
-Run `pio run -t upload` again. Installed slots and data are kept as long as the partition table does not change.
+Since 0.3.0 T-Boot updates itself over WiFi, see [T-Boot updates](Usage#t-boot-updates).
+
+**From 0.2.0 or older** one update over USB is needed: **Update T-Boot** in the web flasher, esptool with the four files
+above, or `pio run -t upload`. WiFi, settings, installed slots and their data are kept. The first start moves the stored
+data and takes a little longer; do not switch off. If T-Boot asks for an SD card, insert one and restart.
+
+Going back to 0.2.0 is only possible with its `-full.bin`; WiFi, settings and the data in `storage` are lost.
+
 Coming from the old layout with 3 slots of 3.5 MB (before 2026-12-04), the switch erases the installed slots and
 the contents of `storage`.

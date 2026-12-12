@@ -3,20 +3,23 @@
 ## Project layout
 
 ```
-src/app/        App (flow), BootManager (slots + boot pointer), PowerSave (sleep, keyboard light), Settings
+src/app/        App (flow), BootManager (slots + boot pointer), PowerSave (sleep, keyboard light), SelfState (places of T-Boot), Settings
 src/ui/         UIManager, Theme (colours), DebugConsole, components/ (status bar, dialogs), screens/
-src/net/        WiFiManager (connection, radio on/off), CatalogClient (JSON catalog + cache)
-src/storage/    LittleFSManager, SlotStorage (isolation), SpiffsVault (spiffs backups)
-src/installer/  FirmwareInstaller (SD/HTTP(S) -> esp_ota_* into a slot)
+src/net/        WiFiManager (connection, radio on/off), CatalogClient (JSON catalog + cache), UpdateCheck, UpdateSignature
+src/storage/    LittleFSManager, SlotStorage (isolation), SpiffsVault (spiffs backups), StorageMigration
+src/installer/  FirmwareInstaller (SD/HTTP(S) -> esp_ota_* into a slot), SelfUpdater (T-Boot into its other place)
 src/hardware/   Display (ST7789 + LVGL), Input (GT911 touch, keyboard, trackball), Power
 lib/TBootApi/   header for firmwares that cooperate with T-Boot
 lib/SpiffsVaultPlan/  decision logic of the spiffs backups (pure C++, host tests)
 lib/SdPathRules/      path rules of the SD card browser (pure C++, host tests)
 lib/BatteryGauge/     battery percentage: discharge curve, smoothing, charge detection (pure C++, host tests)
+lib/BootState/  records in tbstate, shared by the bootloader and T-Boot (host tests)
+lib/UpdateInfo/ reads update.json, compares versions (host tests)
+lib/StorageArchive/, lib/LfsReadOnly/  for moving the old storage partition
 bootloader/     own bootloader (ESP-IDF 4.4.7) + ready image in prebuilt/
 examples/slot-test/  small test firmware for the slots (uses TBootApi)
 include/        config.h (pins, URLs, tunables), lv_conf.h
-scripts/        flash adjustments, catalog_add.py, screenshot.py
+scripts/        flash adjustments, catalog_add.py, screenshot.py, sign_update.py, release scripts
 ```
 
 ## Versioning
@@ -38,15 +41,21 @@ Making a release:
 
 ```bash
 # update CHANGELOG.md, commit, then
-git tag -a v0.2.0 -m "T-Boot 0.2.0"
-git push origin v0.2.0
+git tag -a v0.3.0 -m "T-Boot 0.3.0"
+git push origin v0.3.0
 ```
 
-`scripts/make_release.sh v0.2.0` then builds the tag in a temporary worktree and writes the release images
-(`-full.bin`, `-update.bin`, `SHA256SUMS`) to `release-v0.2.0/` for `gh release create`.
+Release images: `scripts/make_release.sh v0.3.0` builds the tag in a temporary worktree and writes the images
+(`-full`, `-update`, `-bootloader`, `-partitions`, `-bootstate`) and `SHA256SUMS` to `release-v0.3.0/`; then
+`gh release create v0.3.0 release-v0.3.0/*.bin release-v0.3.0/SHA256SUMS --title "T-Boot 0.3.0" --notes-file …`.
 
-After the release, `scripts/publish_web_flasher.sh v0.2.0` puts the web flasher (`web/index.html` plus ESP Web Tools
-manifests and the release images) on the `gh-pages` branch, served at https://steitec.github.io/t-boot/.
+Then `scripts/publish_web_flasher.sh v0.3.0 NOTES` updates the [web flasher](https://steitec.github.io/t-boot/)
+(`gh-pages` branch, page in `web/`) and puts the signed `update.json` next to it. **From then on every T-Boot from 0.3.0
+on offers this version.** `NOTES` is the text T-Boot shows before updating (plain ASCII, about four short lines). The
+script asks for the passphrase of the signing key. With `RELEASE_DIR=… SITE_DIR=…` it builds the site without
+publishing.
+
+The signing key is described in [Boot process](Boot-Process#signing-key).
 
 ## TBootApi
 
@@ -84,6 +93,7 @@ T-Boot reads commands from the USB serial port (`src/ui/DebugConsole.h`):
 | `next [n]` / `prev [n]` | moves the focus n steps, like rolling the trackball |
 | `enter` | clicks the focused element, like the trackball click |
 | `esc` | Esc key (back) |
+| `update` | looks for a T-Boot update, result in the serial log |
 | `bat` | prints the battery readings (pin and battery voltage, smoothed voltage, percent, charging, USB) |
 
 `scripts/screenshot.py` turns this into a PNG (needs pyserial, e.g. PlatformIO's Python):
@@ -102,7 +112,7 @@ $PY scripts/screenshot.py confirm.png --cmd enter --wait 1     # press it: overw
 
 Each key also counts as user activity, so it cancels the auto-boot countdown: sending a few `next` right after a
 reset keeps T-Boot in the launcher. The key commands need T-Boot 0.1.4 or newer,
-`bat` needs 0.2.0.
+`bat` needs 0.2.0, `update` 0.3.0.
 
 The serial log shows `[tboot] sleep` / `wake` and `[tboot] wifi on` / `wifi off`.
 
@@ -110,7 +120,7 @@ The screenshots in this wiki were made that way.
 
 ## Tests
 
-The pure logic in `lib/` (spiffs backups, SD path rules, battery gauge, keyboard light and sleep timing) has host tests:
+The pure logic in `lib/` (spiffs backups, SD path rules, battery gauge, keyboard light and sleep timing, boot records, update description, storage archive) has host tests:
 
 ```bash
 pio test -e native

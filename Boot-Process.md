@@ -17,6 +17,34 @@ This means:
 - `tbootReturnToLauncher()` ([TBootApi](Development#tbootapi)) jumps from a firmware straight back.
 - With USB connected, the power switch reports reset reason `0x15` (USB) instead of `0x01`; both count as hard.
 
+## Updates of T-Boot
+
+T-Boot exists twice in flash, place 1 (`factory`) and place 2 (`tboot2`). One is active, the other one is the reserve.
+
+1. **Check:** once per start, as soon as WiFi is connected, T-Boot loads `https://steitec.github.io/t-boot/update.json`
+   (version, size, sha256, URL, notes, signature). No data about the device is sent. Settings → About has a switch for
+   this and *Check now*. A found update is kept in `/system/update.json`, because with auto-boot T-Boot often runs only
+   for a few seconds.
+2. **Signature:** ECDSA P-256 over layout, version, size and sha256. The public key is in `include/update_key.h`. Only
+   newer releases are offered; with another partition layout T-Boot refers to the web flasher.
+3. **Install:** the image is written to the inactive place, its first sector last. sha256 and image format are checked.
+   If anything fails, T-Boot copies itself into that place, so that there is a reserve again. If the power fails while
+   place 1 is being written, the next start repairs it, because `tbootReturnToLauncher()` relies on place 1.
+4. **Trial:** T-Boot appends a "trial" record to `tbstate` and restarts. The bootloader counts the attempts. The new
+   T-Boot confirms itself after its main loop has run for 3 seconds, or before it starts a slot. After three attempts
+   without confirmation, or if the image is damaged, the bootloader returns to the other place.
+
+The slots are not touched. The place's partition has the subtype `test`, so that the OTA functions of other firmwares
+do not write to it.
+
+### Signing key
+
+`scripts/sign_update.py new-key` creates the key once: the private key, protected with a passphrase, in
+`~/.config/t-boot/update-key.pem`, the public key in `include/update_key.h`. The private key never belongs into the
+repository, a GitHub secret or a log. If it is lost or stolen, every device needs one update over USB with a new key.
+
+For tests use an own key and server: `TBOOT_UPDATE_KEY` and `TBOOT_UPDATE_URL` can be set as build flags.
+
 ## Building the bootloader
 
 The ready image is `bootloader/prebuilt/tboot_bootloader.bin`; `pio run -t upload` writes it to `0x0`. Rebuild it

@@ -1,5 +1,20 @@
 # Troubleshooting
 
+**The T-Deck does not start any more after "Update T-Boot" in the web flasher.**
+Until 2026-12-12 the page erased the whole flash. Run **Install T-Boot** in the
+[web flasher](https://steitec.github.io/t-boot/), then install the firmwares again. Erased data cannot be recovered.
+
+**T-Boot shows "Update over USB needed".**
+Only `-update.bin` was flashed over 0.2.0 or older. Run **Update T-Boot** in the web flasher, see [[Installation]].
+
+**"SD card needed" after the update to 0.3.0**
+The stored data does not fit into the free part of the flash while it is moved. Insert an SD card and restart T-Boot;
+nothing is deleted before.
+
+**"Update failed" after a T-Boot update**
+The new version did not start, T-Boot went back to the previous one. It keeps working; the version is offered again only
+through **Settings → About → Check now**.
+
 **The catalog stays empty, the status shows an HTTP error.**
 Check the WiFi connection under **Settings**. The full error scrolls in the status line and is also printed on the
 serial log (`[catalog] …`). A 404 means the catalog URL is wrong (`CATALOG_URL` in `include/config.h`).

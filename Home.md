@@ -16,6 +16,7 @@ firmwares such as Meshtastic run in it, and their data is kept separately per sl
   switching slots.
 - **Saves battery:** WiFi can be switched off; with the [T-Keyboard firmware](https://github.com/steitec/t-keyboard)
   the T-Deck also sleeps when idle and the keyboard light is adjustable.
+- **Updates itself** over WiFi: signed, and with a way back if a new version does not start.
 - **Own bootloader:** power-on always leads to T-Boot; restarts of a firmware stay in that firmware.
 
 ## Pages
@@ -26,7 +27,7 @@ firmwares such as Meshtastic run in it, and their data is kept separately per sl
 - [[Installing firmware|Installing-Firmware]] – from the catalog, from SD, over USB
 - [[Online catalog|Online-Catalog]] – included firmwares, adding your own
 - [[Meshtastic and data|Meshtastic-and-Data]] – Meshtastic in T-Boot, data backups
-- [[Boot process|Boot-Process]] – bootloader, auto-boot, returning to T-Boot
+- [[Boot process|Boot-Process]] – bootloader, auto-boot, returning to T-Boot, updates of T-Boot
 - [[Partitions and storage|Partitions-and-Storage]]
 - [[Development]] – project layout, TBootApi, screenshots, tests
 - [[Troubleshooting]]
