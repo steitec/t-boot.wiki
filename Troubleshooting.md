@@ -4,6 +4,19 @@
 Check the WiFi connection under **Settings**. The full error scrolls in the status line and is also printed on the
 serial log (`[catalog] …`). A 404 means the catalog URL is wrong (`CATALOG_URL` in `include/config.h`).
 
+**The catalog shows "WiFi is off".**
+WiFi is switched off under **Settings → WiFi**. Press refresh and choose *Turn on*, or switch it on in the settings.
+
+**The screen is dark and keys or touch do nothing.**
+T-Boot is asleep (only with the T-Keyboard firmware). Click the trackball. The time is set under
+**Settings → Power → Sleep after**.
+
+**"Keyboard light" and "Sleep after" are missing in the settings.**
+They need the [T-Keyboard firmware](https://github.com/steitec/t-keyboard) on the keyboard controller.
+
+**The status bar shows `--:--` instead of the time.**
+The clock is set over WiFi. Connect once after power-on.
+
 **"SHA256 mismatch - image rejected"**
 The download does not match the catalog. Try again; if it persists, the catalog entry is outdated.
 

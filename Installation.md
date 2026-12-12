@@ -55,7 +55,7 @@ pio device monitor      # serial log (115200 baud)
 
 ## First start
 
-The boot screen shows the installed version (e.g. `v0.1.1`).
+The boot screen shows the installed version (e.g. `v0.2.0`).
 
 On its first start T-Boot formats the `storage` partition and creates its folders. Then the dashboard appears with
 two empty slots. Connect to a WiFi network under **Settings → WiFi** to use the online catalog.

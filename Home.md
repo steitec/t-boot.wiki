@@ -14,6 +14,8 @@ firmwares such as Meshtastic run in it, and their data is kept separately per sl
 - **Auto-boot:** after power-on the last used firmware starts; any key cancels.
 - **Data per slot:** the `spiffs` partition (e.g. Meshtastic settings) is backed up to SD and restored when
   switching slots.
+- **Saves battery:** WiFi can be switched off; with the [T-Keyboard firmware](https://github.com/steitec/t-keyboard)
+  the T-Deck also sleeps when idle and the keyboard light is adjustable.
 - **Own bootloader:** power-on always leads to T-Boot; restarts of a firmware stay in that firmware.
 
 ## Pages

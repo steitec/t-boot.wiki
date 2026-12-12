@@ -5,7 +5,7 @@ Each slot holds 5 MB. T-Boot accepts plain app images and merged images (bootloa
 
 ## From the online catalog
 
-1. Connect to WiFi (**Settings → WiFi**).
+1. Connect to WiFi (**Settings → WiFi**, with **WiFi on** switched on).
 2. Open **Catalog** and pick a firmware.
 3. On the detail page choose **Slot 1** or **Slot 2**.
 

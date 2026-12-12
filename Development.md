@@ -3,9 +3,9 @@
 ## Project layout
 
 ```
-src/app/        App (flow), BootManager (slots + boot pointer), Settings
+src/app/        App (flow), BootManager (slots + boot pointer), PowerSave (sleep, keyboard light), Settings
 src/ui/         UIManager, Theme (colours), DebugConsole, components/ (status bar, dialogs), screens/
-src/net/        WiFiManager, CatalogClient (JSON catalog + cache)
+src/net/        WiFiManager (connection, radio on/off), CatalogClient (JSON catalog + cache)
 src/storage/    LittleFSManager, SlotStorage (isolation), SpiffsVault (spiffs backups)
 src/installer/  FirmwareInstaller (SD/HTTP(S) -> esp_ota_* into a slot)
 src/hardware/   Display (ST7789 + LVGL), Input (GT911 touch, keyboard, trackball), Power
@@ -55,6 +55,12 @@ manifests and the release images) on the `gh-pages` branch, served at https://st
 - `tbootReturnToLauncher()` – jump back to T-Boot (e.g. on a hotkey).
 - `tbootDataDir()` – private folder of the slot on the shared `storage` LittleFS (`/slotN`).
 - `tbootNvsNamespace()` – private NVS namespace of the slot.
+- `tbootActiveSlot()` – slot the firmware was started from (-1 = unknown).
+- `tbootKbLightLevel()` – keyboard light level from T-Boot's settings (0 off … 3 high).
+- `tbootSleepMinutes()` – sleep time from T-Boot's settings (0 = off, 1, 5, 10).
+
+The last two are new in TBootApi 0.2.0, as are two more headers: `TBootKeyboard.h` (light levels, duties, idle check)
+and `TBootKbLight.h` (detects the T-Keyboard firmware and sends the light and sleep commands; needs Arduino `Wire`).
 
 `examples/slot-test` shows how to use it.
 
@@ -78,6 +84,7 @@ T-Boot reads commands from the USB serial port (`src/ui/DebugConsole.h`):
 | `next [n]` / `prev [n]` | moves the focus n steps, like rolling the trackball |
 | `enter` | clicks the focused element, like the trackball click |
 | `esc` | Esc key (back) |
+| `bat` | prints the battery readings (pin and battery voltage, smoothed voltage, percent, charging, USB) |
 
 `scripts/screenshot.py` turns this into a PNG (needs pyserial, e.g. PlatformIO's Python):
 
@@ -94,13 +101,16 @@ $PY scripts/screenshot.py confirm.png --cmd enter --wait 1     # press it: overw
 ```
 
 Each key also counts as user activity, so it cancels the auto-boot countdown: sending a few `next` right after a
-reset keeps T-Boot in the launcher. The key commands need T-Boot 0.1.4 or newer.
+reset keeps T-Boot in the launcher. The key commands need T-Boot 0.1.4 or newer,
+`bat` needs 0.2.0.
+
+The serial log shows `[tboot] sleep` / `wake` and `[tboot] wifi on` / `wifi off`.
 
 The screenshots in this wiki were made that way.
 
 ## Tests
 
-The pure logic in `lib/` (spiffs backups, SD path rules, battery gauge) has host tests:
+The pure logic in `lib/` (spiffs backups, SD path rules, battery gauge, keyboard light and sleep timing) has host tests:
 
 ```bash
 pio test -e native
@@ -111,5 +121,6 @@ pio test -e native
 - TFT_eSPI on the ESP32-S3 with Arduino core 2.0.x needs `-D USE_FSPI_PORT`; otherwise the device crashes when
   the display starts (black screen, boot loop).
 - The UI is in English because the built-in LVGL fonts have no umlauts.
-- Battery: the voltage divider factor is `BAT_DIVIDER` in `include/config.h`, the discharge curve is in
+- Battery: the voltage divider factor is `BAT_DIVIDER` in `include/config.h` (calibrate on battery with the voltages
+  under Settings → About; with USB attached the ADC sees the USB supply), the discharge curve is in
   `lib/BatteryGauge/src/BatteryGauge.cpp`.

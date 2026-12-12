@@ -2,6 +2,29 @@ T-Boot uses [semantic versioning](https://semver.org/). Releases are git tags `v
 the version from `git describe` (see `scripts/tboot_version.py`), so builds between releases show e.g.
 `0.1.0-3-gabc1234`.
 
+## 0.2.0 – 2026-12-12
+
+- Settings > WiFi: switch **WiFi on** (default on). Off keeps the radio off to save battery; the stored network is
+  kept. The catalog then says that WiFi is off and offers to turn it on. Without WiFi since power-on there is no
+  clock. Installed firmwares control WiFi themselves and are not affected.
+- WiFi goes off while T-Boot is asleep and reconnects after waking; a running catalog download finishes first.
+- Fixed: the WiFi scan could hang on "Scanning WiFi..." when T-Boot was still connecting to the stored network.
+- With the [T-Keyboard firmware](https://github.com/steitec/t-keyboard) on the keyboard controller (detected at start): Settings > Display
+  **Keyboard light** (Off / Low / Medium / High, default Medium) and Settings > Power **Sleep after** (Off / 1 / 5 /
+  10 min, default 5). The keyboard is lit at the chosen level; after the sleep time without input the display and
+  the keyboard light go off. Only a trackball click wakes the T-Deck, and it does nothing else;
+  keys, rolling and touch are ignored while asleep. No sleep while a firmware is installed or a busy dialog is
+  shown. Firmwares can read these settings through TBootApi; t-64 and t-SSH will follow them from their next release.
+  ALT+B still switches the light until the next wake.
+- With the original keyboard firmware there is no keyboard light setting and no sleep.
+- The keyboard is switched back to character mode at start, since a slot (t-64) may have left it in event mode.
+- TBootApi 0.2.0: `tbootKbLightLevel()`, `tbootSleepMinutes()`, `TBootKeyboard.h` (levels, duties, idle check),
+  `TBootKbLight.h` (T-Keyboard detection and commands).
+- Settings > About shows the battery voltage and the raw ADC pin voltage, for calibrating `BAT_DIVIDER` with a
+  multimeter (on battery: with USB attached the ADC sees the USB supply).
+- Serial console: `bat` prints the battery readings (pin and battery voltage, smoothed voltage, percent, charging,
+  USB).
+
 ## 0.1.5 – 2026-12-08
 
 - Battery display: the percentage follows a LiPo discharge curve instead of a straight line, so it no longer drops

@@ -44,7 +44,8 @@ changed in the settings.
 <img src="images/catalog.png" alt="Catalog" width="320">
 
 The online catalog lists the available firmwares with version, size and category. At the top there is a search
-field, a category filter and the refresh button, followed by the status (e.g. "9 firmwares" or an error message).
+field, a category filter and the refresh button, followed by the status (e.g. "15 firmwares", "WiFi is off" or an
+error message).
 The catalog is cached, so it is also visible without WiFi.
 
 <img src="images/details.png" alt="Details" width="320">
@@ -95,15 +96,39 @@ T-Boot asks before deleting anything.
 
 <img src="images/settings.png" alt="Settings" width="320">
 
-- **WiFi:** scan and connect (password via the keyboard), forget the network.
+- **WiFi:** **WiFi on** switches WiFi on or off, see [WiFi and battery](#wifi-and-battery); scan and connect
+  (password via the keyboard), forget the network.
 - **Boot:** auto-boot on/off, delay.
-- **Display:** dark or light theme; **Keyboard light** Off / Low / Medium / High (only with the [T-Keyboard firmware](https://github.com/steitec/t-keyboard)).
-- **Power:** **Sleep after** Off / 1 / 5 / 10 min (only with the T-Keyboard firmware): without input for that
-  long the display and the keyboard light go off; only a trackball click wakes the T-Deck, and
-  it does nothing else (keys, rolling and touch are ignored while asleep). t-64 and t-SSH use the same two settings. ALT+B still switches the keyboard light until the
-  next wake.
+- **Display:** dark or light theme; **Keyboard light** Off / Low / Medium / High (only with the T-Keyboard firmware).
+- **Power:** **Sleep after** Off / 1 / 5 / 10 min (only with the T-Keyboard firmware), see [Sleep](#sleep).
 - **Storage:** usage of `storage`, *Format storage* (deletes all slot data, the catalog cache, the `spiffs`
   partition and its backups on the SD card).
-- **About:** version, memory, *Reboot*.
+- **About:** version, memory, battery voltage, *Reboot*.
 
 <img src="images/light.png" alt="Light theme" width="320">
+
+### WiFi and battery
+
+T-Boot uses WiFi only for the catalog, for downloads and to set the clock. With **WiFi on** switched off (default: on)
+the radio stays off, which saves battery. The stored network is kept, and T-Boot reconnects when WiFi is switched on
+again.
+
+- The catalog then shows "WiFi is off". Refreshing or installing asks "Turn WiFi on?"; after *Turn on* T-Boot
+  connects and refreshes the list. To install, press the slot button again once WiFi is connected.
+- Without a WiFi connection since power-on the status bar shows `--:--` instead of the time.
+- The switch applies to T-Boot only. Installed firmwares control WiFi themselves.
+
+### Sleep
+
+Sleep and the keyboard light need the [T-Keyboard firmware](https://github.com/steitec/t-keyboard) on the keyboard
+controller. T-Boot detects it at start; with the original keyboard firmware both settings are hidden and T-Boot does
+not sleep.
+
+- After the chosen time without input (default: 5 min) the display, the keyboard light and WiFi go off. A running
+  catalog download finishes first.
+- **Only a trackball click wakes the T-Deck**, and it does nothing else. Keys, rolling and touch are ignored while
+  asleep. WiFi reconnects after waking.
+- T-Boot does not sleep while a firmware is being installed.
+- ALT+B still switches the keyboard light until the next wake.
+- Firmwares can read both settings through [TBootApi](Development#tbootapi). t-64 and t-SSH will follow them from
+  their next release (after t-64 0.3.0 and t-SSH 0.1.1).
