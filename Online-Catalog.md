@@ -35,8 +35,8 @@ The images are unmodified builds of their projects and keep their licenses. Wher
 are hosted as release assets of the catalog repository, with a link to their source code. RNode's web console does
 not fit the 1 MB partition and is missing.
 
-Not in the catalog because they do not fit: Tactility (needs its own FAT partitions), ESP32 Marauder (no T-Deck
-build), bmorcelli's Launcher (a launcher itself).
+Not in the catalog because they do not fit: ESP32 Marauder (no T-Deck build), bmorcelli's Launcher (a launcher
+itself).
 
 ## Format
 
