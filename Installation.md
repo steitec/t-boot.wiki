@@ -10,7 +10,7 @@ PlatformIO fetches the libraries (LVGL 9.2, TFT_eSPI, ArduinoJson 7) itself.
 
 ## Web flasher (easiest)
 
-Open **[steitec.github.io/t-boot](https://steitec.github.io/t-boot/)** in Chrome or Edge on a desktop computer,
+Open **[steitec.github.io/t-boot](https://steitec.github.io/t-boot/)** in Chrome, Edge or Firefox (151 or newer) on a desktop computer,
 connect the T-Deck by USB and click **Install T-Boot** (first install) or **Update T-Boot** (keeps everything).
 In the window that opens, the button is called "Install T-Boot" for an update too.
 **At "Erase device" leave the box unticked**; ticking it deletes all firmwares and data.
