@@ -50,7 +50,8 @@ Its own OTA update was used. Reinstall the overwritten firmware through T-Boot a
 
 **The dashboard shows "workspace" or another odd name.**
 The slot was installed outside the catalog and does not match a catalog entry. Install it from the catalog, or
-refresh the catalog if the image is in it.
+refresh the catalog if the image is in it. Up to 0.3.0 this can also be the rest of an interrupted
+installation: delete the slot or install again.
 
 **How do I get back to T-Boot from a firmware?**
 Switch the device off and on. Firmwares using TBootApi can also call `tbootReturnToLauncher()`.
